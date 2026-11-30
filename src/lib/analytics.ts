@@ -11,8 +11,28 @@ declare global {
     interface Window {
         dataLayer?: unknown[]
         gtag?: (...args: unknown[]) => void
-        clarity?: (...args: unknown[]) => void
+        clarity?: ClarityFn
     }
+}
+
+type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] }
+
+/**
+ * Injects the Clarity tag. Called only once consent is granted, because the
+ * tag sets third-party cookies even with `consent` false (spec 002 amendment).
+ * `window.clarity` doubles as the "already loaded" guard.
+ */
+function loadClarity(): void {
+    if (!CLARITY_ID || window.clarity) return
+    const clarity: ClarityFn = (...args) => {
+        ;(clarity.q ??= []).push(args)
+    }
+    window.clarity = clarity
+
+    const script = document.createElement('script')
+    script.async = true
+    script.src = `https://www.clarity.ms/tag/${CLARITY_ID}`
+    document.head.appendChild(script)
 }
 
 export function getConsent(): Consent | null {
@@ -37,6 +57,7 @@ export function updateConsent(granted: boolean): void {
         ad_personalization: value,
     })
 
+    if (granted) loadClarity()
     window.clarity?.('consent', granted)
 }
 
