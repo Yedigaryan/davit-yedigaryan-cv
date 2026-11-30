@@ -828,3 +828,10 @@ Filled in during implementation and verification.
   - 1024 to 1279px now shows the stacked pane under a 2-line h1: check it reads well on a real laptop width. The consent banner overlaps the pill centre at 375 and 1440 on first load (pre-existing): eyeball on a real phone. The Next dev overlay "1 issue" badge is probably the test guard's own rejections (unproven; check on a guard-free load).
 - Disclosures: during Task 2, opening the panel in the configured dev environment sent the app's own OPTIONS health probe to the chat gateway (no message, no data). During Task 4, two real `chat_open` events reached the site's analytics from the localhost dev page before and during the stubs being installed. Clarity requests between page load and the guard being pasted were not covered in any browser run.
 - Verification run (2026-10-27, tree at the Task 5 commit): `bash run.sh t2-static.sh t3-pill.sh t4-pane.sh t5-static.sh t6-final.sh` (build, tsc, eslint src, 9 model tests, then the five check scripts) reports RUN OK. The browser checks of Tasks 2 to 5 ran in the hidden dev pane; see the ledger.
+
+## Note 2026-12-01 (spec 013)
+
+If spec 013 ships, `public/.htaccess` no longer answers unknown URLs with
+`index.html`: they get `404.html`. Req 5's path-independent condition
+still holds. The second half of verification step 6 (a server that
+rewrites unknown paths to `index.html`) no longer applies.

@@ -87,3 +87,52 @@ analytics IDs are configured.
 ## Open questions
 
 - [ ] GA4 DebugView confirmation of custom events (blocks "verified").
+
+## Amendment 2026-12-01: Clarity loads only after consent
+
+- **Amendment status:** implemented (approved by Davit and merged 2026-12-01)
+
+**Why:** a Lighthouse run on the live site (2026-11-30, fresh profile,
+banner never clicked) recorded 8 third-party cookies from `clarity.ms`
+and `c.bing.com`, although Req 5 signals `consent` false. That breaks
+the intent "only activate after explicit opt-in" and scores Best
+Practices 77.
+
+### Requirements (replace Req 5; narrow Reqs 8, 9 and 12 for Clarity)
+
+A1. WHEN stored consent is not `'granted'` (unset or `'denied'`) THEN no
+    Clarity script element exists and the page sends no request to
+    `clarity.ms` or `c.bing.com`.
+A2. WHEN the visitor clicks Accept and `CLARITY_ID` is set THEN the
+    Clarity script is injected without a reload, with `consent` true
+    queued before the script runs.
+A3. WHEN stored consent is `'granted'` on load THEN Clarity loads after
+    mount, as in A2.
+A4. The Clarity script is injected at most once per page load.
+A5. `updateConsent(false)` calls `clarity('consent', false)` only if
+    Clarity is already loaded; it never loads it.
+A6. `trackEvent` calls made before Clarity is loaded are not sent to
+    Clarity and are not replayed later.
+A7. GA behaviour does not change: `gtag.js` still loads before consent in
+    denied mode (Reqs 4, 6, 8, 9, 11).
+
+### Verification (replaces step 2)
+
+2a. IDs set, cleared storage, load `/` and `/projects`: no request to
+    `clarity.ms` or `c.bing.com`, no Clarity `<script>` (A1).
+2b. Click Accept: one Clarity tag request, no reload (A2, A4).
+2c. Reload with `'granted'`: banner hidden, one Clarity tag request
+    (A3, A4). Navigate to `/projects` and back: still one.
+2d. Cleared storage, click Decline, reload: no Clarity request (A1, A5).
+2e. GA: `gtag('consent','default', …)` all denied before Accept (A7).
+2f. Lighthouse on the deployed site: `third-party-cookies` and
+    `inspector-issues` pass.
+
+Step 2's old wording "no analytics network hits before Accept" never
+matched GA, which loads in denied mode; 2a and 2e replace it.
+
+### Non-goals
+
+- No control to withdraw consent after the banner is gone (none exists
+  today).
+- No change to the banner text or layout.
