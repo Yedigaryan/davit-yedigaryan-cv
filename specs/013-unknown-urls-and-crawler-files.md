@@ -1,6 +1,6 @@
 # 013 — Real 404s for unknown URLs, robots.txt and sitemap
 
-- **Status:** approved
+- **Status:** implemented
 - **Date:** 2026-12-01
 - **Spec:** 013
 - **Supersedes / superseded-by:** — (removes the unknown-route fallback

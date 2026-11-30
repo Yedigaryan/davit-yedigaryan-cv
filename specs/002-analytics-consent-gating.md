@@ -90,7 +90,7 @@ analytics IDs are configured.
 
 ## Amendment 2026-12-01: Clarity loads only after consent
 
-- **Amendment status:** approved (Davit, 2026-12-01)
+- **Amendment status:** implemented (approved by Davit and merged 2026-12-01)
 
 **Why:** a Lighthouse run on the live site (2026-11-30, fresh profile,
 banner never clicked) recorded 8 third-party cookies from `clarity.ms`
