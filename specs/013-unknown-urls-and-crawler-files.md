@@ -1,6 +1,6 @@
 # 013 — Real 404s for unknown URLs, robots.txt and sitemap
 
-- **Status:** implemented
+- **Status:** verified (live checks 2026-12-01)
 - **Date:** 2026-12-01
 - **Spec:** 013
 - **Supersedes / superseded-by:** — (removes the unknown-route fallback
@@ -50,6 +50,16 @@ crawlers get a real `robots.txt` and sitemap.
    LiteSpeed, so local Apache is not proof).
 5. Lighthouse on the deployed site: `robots-txt` passes or is not
    applicable; `llms-txt` and `ard-schema` are not applicable.
+
+### Verification results (2026-12-01)
+
+Steps 1-3 passed on local Apache before merge. After deploy of `deploy`
+d975e75, step 4 passed on the live LiteSpeed host: unknown paths, missing
+images and JS files answer 404 with the `404.html` body; the Req 2 paths
+answer 200; trailing slash and plain http answer 301; `robots.txt` and
+`sitemap.xml` answer 200. Step 5: Lighthouse 13.6.0 on `/`, median of 3
+mobile and 3 desktop, scored 100 in all five categories. Only the home
+page was rerun.
 
 ## Open questions
 
