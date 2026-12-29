@@ -1,6 +1,6 @@
 # 012 - Scroll progress bar
 
-- **Status:** implemented (2026-11-02); verification steps 1-11 and 13 run, step 12 partial (see Implementation notes)
+- **Status:** verified (2026-12-30; all 13 steps pass, see Implementation notes)
 - **Date:** 2026-11-02
 - **Spec:** 012
 - **Supersedes / superseded-by:** - (adds one element to the root layout; amends nothing in 004 to 011. Sits above the sticky header from 005 Req 11, which is `z-50`)
@@ -153,3 +153,6 @@ None. Davit approved the spec on 2026-11-02 without changing either default:
   test's own outbound-request guard blocking Clarity.
 - The browser pane throttled `requestAnimationFrame` to about 2 frames a
   second, so waits were 1.2 to 2.5 s; a normal browser updates every frame.
+- 2026-12-30: steps 1 to 13 run again on a production build of `main`
+  (db1acb3) in headless Chromium 156. Step 12, partial until now, passes:
+  the listener count stays at 3 over 5 client-side round trips.

@@ -99,5 +99,4 @@ davit-yedigaryan-cv/
 
 - **Next.js 15** (App Router, static export via `output: 'export'`)
 - **Tailwind CSS 4**, **next-themes** for light/dark
-- **framer-motion** for the chat panel and hero animations
 - **react-icons** (Font Awesome family)

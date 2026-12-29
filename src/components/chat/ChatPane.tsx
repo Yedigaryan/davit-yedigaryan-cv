@@ -1,45 +1,14 @@
 'use client'
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
 import { trackEvent } from '@/lib/analytics'
 import { captionClass } from '@/components/home/HomeSection'
 import { useChat } from './ChatProvider'
 import { visibleMessages } from './history'
-import { markdownComponents, OfflineFallbackCard, TypingDots } from './parts'
+import { OfflineFallbackCard, TypingDots } from './parts'
+import { MessageText, useMarkdown } from './useMarkdown'
 
 const PLACEHOLDER = "ask me anything: my experience, what I built, or whether I'm a fit for your team"
-
-const markdownPlugins = [remarkGfm]
-
-// The panel's map with the terminal's surfaces: code sits on --term-line, links are underlined
-// amber (the token, not text-primary, which is the ink colour), tables and code blocks scroll inside the row.
-const paneMarkdown: typeof markdownComponents = {
-    ...markdownComponents,
-    code: ({ className, children }) =>
-        className?.startsWith('language-') ? (
-            <code className={`block overflow-x-auto rounded bg-[var(--term-line)] p-2 text-xs font-mono ${className}`}>
-                {children}
-            </code>
-        ) : (
-            <code className="rounded bg-[var(--term-line)] px-1 py-0.5 text-[0.85em] font-mono">{children}</code>
-        ),
-    pre: ({ children }) => <pre className="mb-2 max-w-full overflow-x-auto last:mb-0">{children}</pre>,
-    a: ({ children, href }) => (
-        <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--button-primary-bg)] underline underline-offset-2 hover:opacity-80"
-        >
-            {children}
-        </a>
-    ),
-    table: ({ children }) => (
-        <table className="my-2 block max-w-full overflow-x-auto border-collapse text-xs">{children}</table>
-    ),
-}
 
 /**
  * Fig. 2 (spec 008): the assistant as a terminal pane in the hero. A view over the shared
@@ -70,26 +39,31 @@ export default function ChatPane() {
     const [engaged, setEngaged] = useState(false)
     // The log is in the prerendered markup and swaps the welcome line for restored rows after hydration: keep it
     // quiet until then so a screen reader does not announce stored history as new content on every load.
+    // Restored rows change once more when the Markdown file arrives, so it also waits for that (spec 014 Req 5).
     const [live, setLive] = useState(false)
     const logRef = useRef<HTMLDivElement | null>(null)
 
     // Layout phase, so the pill and the pane are never painted together on client navigation to `/`.
     useLayoutEffect(() => registerPane(), [registerPane])
+    const rows = visibleMessages(messages, loading)
+    const hasRows = rows.length > 0
+    const { Markdown, settled } = useMarkdown(hasRows || engaged, messages.length)
     useEffect(() => {
-        if (hydrated) setLive(true)
-    }, [hydrated])
+        if (hydrated && (!hasRows || settled)) setLive(true)
+    }, [hydrated, hasRows, settled])
     const holdProbe = engaged || isOffline
     useEffect(() => (holdProbe ? acquireProbe() : undefined), [holdProbe, acquireProbe])
 
     useEffect(() => {
         const node = logRef.current
         if (node) node.scrollTop = node.scrollHeight
-    }, [messages, loading])
-
-    const rows = visibleMessages(messages, loading)
+    }, [messages, loading, Markdown])
 
     const submit = () => {
-        if (send(input.trim())) setInput('')
+        if (!send(input.trim())) return
+        setInput('')
+        // A send never waits for the Markdown file: the answer must be announced (spec 014 Req 5).
+        setLive(true)
     }
 
     const onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -153,9 +127,7 @@ export default function ChatPane() {
                                     {pending ? (
                                         <TypingDots animated={false} />
                                     ) : (
-                                        <ReactMarkdown remarkPlugins={markdownPlugins} components={paneMarkdown}>
-                                            {m.content}
-                                        </ReactMarkdown>
+                                        <MessageText content={m.content} Markdown={Markdown} pane />
                                     )}
                                 </div>
                             </div>
