@@ -1,6 +1,6 @@
 # 014 - Chat Markdown on demand, CSS motion instead of framer-motion
 
-- **Status:** approved (2026-12-30)
+- **Status:** implemented (2026-12-30, branch `perf/lazy-chat`, not merged or deployed); verification step 10 waits for the deploy
 - **Date:** 2026-12-29
 - **Spec:** 014
 - **Supersedes / superseded-by:** - (amends 008 Req 11 and Req 19, see "Amendments"; 001 Req 24 is unchanged)
@@ -172,3 +172,22 @@ None. Answered by Davit on 2026-12-30:
 - The local test in Verification 6 may type a test message into the chat
   field against a mocked reply. Local copy only: the rule "never send
   text in the chat field" still holds for the live site.
+
+## Implementation notes
+
+Checked on 2026-12-30 on a local production build in headless Chromium
+156, with every outside host blocked and the chat and contact endpoints
+mocked. Nothing was sent anywhere.
+
+- JavaScript per page (brotli 5), `/` and `/projects`: 199.5 KB before,
+  121.4 KB after.
+- Steps 1 to 9 pass. In step 9 the only red checks (005.16, 006.7) are
+  also red on `main` and come from the test script, not the site.
+- `globals.css` did not change: the fades are Tailwind utilities with
+  `starting:`. They carry the important modifier because the unlayered
+  `* { transition: ... }` rule in `globals.css` beats every utility.
+- Browsers without `@starting-style` show the panel and the success
+  message at once, without the opening fade.
+- The offline card and typing dots stay in `chat/parts.tsx`; the Markdown
+  code is in `chat/MarkdownText.tsx`, loaded by `chat/useMarkdown.tsx`.
+- Not checked: Safari, Firefox, a real phone, a screen reader.

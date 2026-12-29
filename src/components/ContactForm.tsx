@@ -1,6 +1,5 @@
 'use client'
 
-import { AnimatePresence, motion } from 'framer-motion'
 import React, { useState } from 'react'
 import { FaCheckCircle, FaEnvelope, FaUser, FaTag, FaCommentAlt } from 'react-icons/fa'
 import { personalInfo } from '@/lib/data'
@@ -97,14 +96,10 @@ export default function ContactForm() {
     }
 
     return (
-        <AnimatePresence mode="wait">
+        <>
             {status === 'success' ? (
-                <motion.div
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    className="py-10 text-center"
+                <div
+                    className="py-10 text-center transition! duration-200! motion-reduce:transition-none! starting:opacity-0 starting:scale-[0.96]"
                     role="status"
                     aria-live="polite"
                 >
@@ -115,17 +110,13 @@ export default function ContactForm() {
                     <p className="text-muted-foreground text-sm sm:text-base">
                         Thanks — I&apos;ll get back to you within a day.
                     </p>
-                </motion.div>
+                </div>
             ) : (
-                <motion.form
-                    key="form"
+                <form
                     onSubmit={handleSubmit}
                     method="POST"
                     action={CONTACT_ENDPOINT}
                     noValidate
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
                     className="space-y-5"
                 >
                     {/* Honeypot — invisible to users, irresistible to bots. */}
@@ -241,9 +232,9 @@ export default function ContactForm() {
                         </a>
                         .
                     </p>
-                </motion.form>
+                </form>
             )}
-        </AnimatePresence>
+        </>
     )
 }
 
