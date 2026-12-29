@@ -373,6 +373,8 @@ No open questions remain.
   of the page the chat pill (spec 008) covered the footer's LinkedIn,
   GitHub and Email icons at 768px and wider, and Email at 375px. Fix
   approved by Davit the same day: extra space under the footer on pages
-  that show the pill.
+  that show the pill. Built on `perf/lazy-chat` (64px): at the bottom of the
+  page all three icons are clear of the pill at 375, 768, 1024, 1280 and
+  1440px. Pages with the home pane get no extra space.
 - Not checked: Safari and Firefox, a real phone, the confidential-name
   search (Davit's to run).
