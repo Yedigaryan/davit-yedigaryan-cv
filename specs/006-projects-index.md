@@ -1,6 +1,6 @@
 # 006 - Projects index: pinned chapters, figure rail
 
-- **Status:** approved
+- **Status:** implemented (live; status corrected 2026-12-30, see Implementation notes)
 - **Date:** 2026-10-16 (approved 2026-10-16)
 - **Spec:** 006
 - **Supersedes / superseded-by:** - (depends on 004 and 005, implemented); amends 005 Req 14 (home Proof featured projects and their captions, Req 17 below); a later spec adds the rail's active highlight and the cursor dot on top of this
@@ -364,3 +364,15 @@ Answered by Davit on 2026-10-16 (the defaults stand):
    site-wide, one rule in `globals.css`.
 
 No open questions remain.
+
+## Implementation notes
+
+- 2026-12-30: checked on a production build of `main` (db1acb3) in
+  headless Chromium 156. The chapter, rail, hash and reduced-motion
+  steps pass. Verification 12 failed outside the chapters: at the bottom
+  of the page the chat pill (spec 008) covered the footer's LinkedIn,
+  GitHub and Email icons at 768px and wider, and Email at 375px. Fix
+  approved by Davit the same day: extra space under the footer on pages
+  that show the pill.
+- Not checked: Safari and Firefox, a real phone, the confidential-name
+  search (Davit's to run).

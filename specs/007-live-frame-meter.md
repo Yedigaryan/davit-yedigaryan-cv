@@ -1,6 +1,6 @@
 # 007 - Live frame meter behind the home hero
 
-- **Status:** approved (2026-10-22)
+- **Status:** implemented (live; status corrected 2026-12-30, see Implementation notes)
 - **Date:** 2026-10-22
 - **Spec:** 007
 - **Supersedes / superseded-by:** - (depends on 004 and 005, implemented); amends 005 Req 12 only in that the hero (`#top`) gains the meter: 005 Req 12 says the trace and corner instrument are "not part of this spec (007, 008)", and this spec is where they land. Nothing else in 005 Req 12 changes (portrait, h1, subline, CTAs, location line stay as they are)
@@ -723,3 +723,10 @@ Filled in during implementation and verification.
 - V12 long tasks from other code seen while profiling: -
 - V17a caption width at 375px (measured): 260.48px wide, 16.5px tall, one line (2026-10-22, dev server; same at 640-1920).
 - Readability (Req 7): layers cleared under 00 / Index, location line, Fig. 1 and Fig. 0 captions, the instrument and the two hero CTA links; grid 0.6, trace 0.25 (plan Rulings 1-2; CTAs added after the final review). Trace canvas hidden under forced-colors.
+- 2026-12-30: checked on a production build of `main` (db1acb3) in
+  headless Chromium 156. The steps that ran pass. V12 and V13 were
+  measured with the DevTools profiler on the normal build, not on the
+  source-mapped one: 0.040 ms of script per frame at 4x CPU slowdown,
+  16.7 ms frames, no long tasks, and no frames while off screen.
+- Still open: V8 (back/forward cache), V9 in Safari and Firefox, V19
+  (screen reader), V21 (Davit's to run), V25 (start order).

@@ -1,6 +1,6 @@
 # 008 - Chat terminal pane in the home hero, Projects launcher pill
 
-- **Status:** approved 2026-10-27
+- **Status:** implemented (live; approved 2026-10-27, status corrected 2026-12-30)
 - **Date:** 2026-10-23 (revised 2026-10-27 after review and Davit's answers)
 - **Spec:** 008
 - **Supersedes / superseded-by:** - (depends on 004, 005, 006 implemented and 007 implemented on the unmerged `rebrand/007-meter`, whose own status still reads approved; amends 004 Req 3, 005 Req 12 and Req 24, 006 Non-goals and its launcher clause, 007 Req 8, 9, 10, 14, 17, 19 and their Verifications, and adds a dated note to 001 Req 18 / Req 25 and 002 Req 13; see "Amendments this spec makes")
@@ -835,3 +835,10 @@ If spec 013 ships, `public/.htaccess` no longer answers unknown URLs with
 `index.html`: they get `404.html`. Req 5's path-independent condition
 still holds. The second half of verification step 6 (a server that
 rewrites unknown paths to `index.html`) no longer applies.
+
+## Note 2026-12-30 (spec 014)
+
+Spec 014 amends Req 11 (messages show as plain text until the Markdown
+file has loaded) and Req 19 (the panel's open and close animation is CSS,
+without the spring's overshoot). Davit's manual checks listed in the
+implementation notes above are still open.
